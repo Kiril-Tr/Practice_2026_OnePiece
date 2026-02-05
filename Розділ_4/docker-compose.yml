@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: luffy
+      POSTGRES_PASSWORD: meat
+      POSTGRES_DB: one_piece

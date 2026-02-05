@@ -1,0 +1,15 @@
+name: Python CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests flask flask-jwt-extended bcrypt cryptography python-dotenv
+      - name: Run Syntax Check
+        run: python -m py_compile Розділ_4/task*.py
